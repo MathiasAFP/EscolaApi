@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Escola API - Frontend Simples</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 12px; }
+        h1 { margin-bottom: 8px; }
+        .card { border: 1px solid #ddd; border-radius: 6px; padding: 12px; margin-bottom: 12px; }
+        button { padding: 8px 12px; cursor: pointer; }
+        pre { white-space: pre-wrap; background: #f7f7f7; border-radius: 6px; padding: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Escola API</h1>
+    <p>Frontend simples para testar conexao com a API.</p>
+
+    <div class="card">
+        <button id="btn-v1">Carregar estudantes (v1)</button>
+        <button id="btn-v2">Carregar estudantes (v2)</button>
+    </div>
+
+    <div class="card">
+        <strong>Resposta:</strong>
+        <pre id="saida">Clique em um botao para consultar a API.</pre>
+    </div>
+
+    <div class="card">
+        <strong>Rotas uteis:</strong>
+        <ul>
+            <li>/api/v1/estudantes/</li>
+            <li>/api/v1/cursos/</li>
+            <li>/api/v1/matriculas/</li>
+            <li>/api/v2/estudantes/</li>
+            <li>/api/schema/</li>
+        </ul>
+    </div>
+
+    <script>
+        const saida = document.getElementById("saida");
+
+        async function carregar(url) {
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                saida.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                saida.textContent = "Erro ao consultar API: " + error.message;
+            }
+        }
+
+        document.getElementById("btn-v1").addEventListener("click", () => carregar("/api/v1/estudantes/"));
+        document.getElementById("btn-v2").addEventListener("click", () => carregar("/api/v2/estudantes/"));
+    </script>
+</body>
+</html>
